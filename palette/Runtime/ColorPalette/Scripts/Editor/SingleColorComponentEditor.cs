@@ -1,3 +1,5 @@
+#if UNITY_EDITOR
+
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
@@ -37,3 +39,5 @@ namespace Soso.UI.ColorPalette.Editor
         }
 	}
 }
+
+#endif
