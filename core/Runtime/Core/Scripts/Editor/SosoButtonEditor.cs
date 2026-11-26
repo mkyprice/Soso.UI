@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using Soso.UI.Core.Behaviors;
 using System.Reflection;
 using UnityEditor;
@@ -60,3 +61,5 @@ namespace Soso.UI.Core.Editor
 		}
 	}
 }
+
+#endif
