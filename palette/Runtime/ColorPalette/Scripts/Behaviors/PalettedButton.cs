@@ -55,13 +55,15 @@ namespace Soso.UI.ColorPalette
 				return _selectedColor;
 			}
 		}
-		
+
+#if UNITY_EDITOR
 		protected override void OnValidate()
 		{
 			base.OnValidate();
 			IPaletteComponent.Validate(this);
 			Refresh();
 		}
+#endif
 
 		public void Refresh()
 		{
