@@ -14,13 +14,15 @@ namespace Soso.UI.ColorPalette
 		public SosoColorPalettes ColorPalette { get => Palettes; set => Palettes = value; }
 		
 		private bool _isSelected;
-
+		
+#if UNITY_EDITOR
 		protected override void OnValidate()
 		{
 			base.OnValidate();
 			IPaletteComponent.Validate(this);
 			Refresh();
 		}
+#endif
 
 		protected override void OnEnable()
 		{
