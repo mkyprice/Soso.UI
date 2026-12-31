@@ -18,8 +18,9 @@ namespace Soso.UI.Core.Engine
         private bool _isCanceled;
         private bool _isStarted;
         private AwaitableCompletionSource _awaiter;
-        private SosoAwaitable _parent, _child;
-        private CancellationToken _cancellationToken = CancellationToken.None;
+        private SosoAwaitable _parent;
+        private readonly List<SosoAwaitable> _children = new List<SosoAwaitable>();
+        private readonly List<CancellationTokenRegistration> _myRegistrations = new List<CancellationTokenRegistration>();
 
         public SosoAwaitable(ISosoOperation operation)
         {
@@ -30,8 +31,11 @@ namespace Soso.UI.Core.Engine
 
         public void Update()
         {
-            _cancellationToken.ThrowIfCancellationRequested();
-
+            if (IsFinished())
+            {
+                return;
+            }
+            
             if (_isStarted == false)
             {
                 _isStarted = true;
@@ -44,13 +48,16 @@ namespace Soso.UI.Core.Engine
         public SosoAwaitable Then(SosoAwaitable next)
         {
             next._parent = this;
-            _child = next;
+            _children.Add(next);
             return next;
         }
 
         public void SetFinished()
         {
+            if (IsFinished()) return;
+
             _isFinished = true;
+            ReleaseTokens();
             
             _awaiter?.TrySetResult();
             
@@ -59,28 +66,36 @@ namespace Soso.UI.Core.Engine
             SosoUIEngine.Deregister(this);
             
             OnFinished?.Invoke();
-
-            // Ensure child has starting values
-            _child?._operation.Start();
         }
 
         public void SetException(Exception exception)
         {
-            if (_awaiter != null)
+            _isFinished = true;
+            ReleaseTokens();
+
+            foreach (var child in _children)
             {
-                _awaiter.TrySetException(exception);
+                child.SetCanceled();
             }
-            else
+            
+            if (_awaiter == null || _awaiter.TrySetException(exception) == false)
             {
                 Debug.LogException(exception);
             }
-            _isFinished = true;
         }
 
         public void SetCanceled()
         {
+            if (IsFinished()) return;
+            
             _isFinished = true;
             _isCanceled = true;
+            ReleaseTokens();
+
+            foreach (var child in _children)
+            {
+                child.SetCanceled();
+            }
             _awaiter?.TrySetCanceled();
         }
 
@@ -104,17 +119,35 @@ namespace Soso.UI.Core.Engine
             {
                 return null;
             }
-            _cancellationToken = token;
-            _cancellationToken.Register(SetCanceled);
+            LinkToken(token);
             _awaiter = awaiter;
             
             // Are we already finished?
             if (IsFinished())
             {
                 if (_isCanceled) _awaiter.TrySetCanceled();
-                else SetFinished();
+                else _awaiter.TrySetResult();
             }
             return _awaiter.Awaitable;
+        }
+        
+        private void LinkToken(CancellationToken token)
+        {
+            if (IsFinished() || token.CanBeCanceled == false) return;
+
+            _myRegistrations.Add(token.Register(SetCanceled));
+            
+            // Pass the token up the chain so getting the final awaiter and cancelling will cancel all
+            _parent?.LinkToken(token);
+        }
+
+        private void ReleaseTokens()
+        {
+            foreach (var tokenReg in _myRegistrations)
+            {
+                tokenReg.Dispose();
+            }
+            _myRegistrations.Clear();
         }
     }
 }

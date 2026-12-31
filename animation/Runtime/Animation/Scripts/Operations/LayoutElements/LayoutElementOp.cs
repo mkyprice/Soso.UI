@@ -1,6 +1,5 @@
 using Soso.UI.Core.Operations;
 using Soso.UI.Core.Types;
-using UnityEngine;
 using UnityEngine.UI;
 
 namespace Soso.UI.Animation.Operations.LayoutElements

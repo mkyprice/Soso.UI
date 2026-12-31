@@ -1,5 +1,4 @@
-﻿using Soso.UI.Core.Operations;
-using Soso.UI.Core.Types;
+﻿using Soso.UI.Core.Types;
 using UnityEngine;
 
 namespace Soso.UI.Animation.Operations.Transforms
@@ -24,7 +23,7 @@ namespace Soso.UI.Animation.Operations.Transforms
         {
             base.Update();
             
-            Transform.localScale = Vector3.Lerp(_start, _target, Value);
+            Transform.localScale = Vector3.LerpUnclamped(_start, _target, Value);
             
         }
 

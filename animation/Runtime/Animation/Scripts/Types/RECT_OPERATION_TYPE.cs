@@ -1,11 +1,10 @@
-﻿using System;
-
-namespace Soso.UI.Animation.Types
+﻿namespace Soso.UI.Animation.Types
 {
     public enum RECT_OPERATION_TYPE
     {
         AnchorPosition,
         Scale,
         Rotate,
+        SizeDelta,
     }
 }

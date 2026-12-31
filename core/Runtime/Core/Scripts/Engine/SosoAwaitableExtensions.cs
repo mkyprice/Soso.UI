@@ -12,6 +12,11 @@ namespace Soso.UI.Core.Engine
 		
 		public static async Awaitable RunAwaitablesAsync(CancellationToken token, params SosoAwaitable[] operations)
 		{
+			if (operations == null || operations.Length <= 0)
+			{
+				return;
+			}
+			
 			int finished = 0;
 			var tcs = new AwaitableCompletionSource();
 			List<Exception> exceptions = null;
@@ -26,7 +31,7 @@ namespace Soso.UI.Core.Engine
 
 			if (exceptions != null)
 			{
-				tcs.SetException(new AggregateException(exceptions));
+				throw new AggregateException(exceptions);
 			}
             
 			async Awaitable RunAsync(SosoAwaitable operation)
@@ -45,7 +50,7 @@ namespace Soso.UI.Core.Engine
 					finished++;
 					if (finished == operations.Length)
 					{
-						tcs.SetResult();
+						tcs.TrySetResult();
 					}
 				}
 			}

@@ -79,7 +79,7 @@ namespace Soso.UI.Core.Engine
 				catch (OperationCanceledException)
 				{
 					_operations.Remove(op);
-					Debug.Log($"[{nameof(SosoUIEngine)}] - Operation {op} cancelled");
+					op.SetCanceled();
 					continue;
 				}
 				catch (Exception e)

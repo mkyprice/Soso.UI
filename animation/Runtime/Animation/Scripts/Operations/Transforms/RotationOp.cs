@@ -1,5 +1,4 @@
-﻿using Soso.UI.Core.Operations;
-using Soso.UI.Core.Types;
+﻿using Soso.UI.Core.Types;
 using UnityEngine;
 
 namespace Soso.UI.Animation.Operations.Transforms
@@ -23,7 +22,7 @@ namespace Soso.UI.Animation.Operations.Transforms
         {
             base.Update();
             
-            Transform.rotation = Quaternion.Lerp(_start, _target, Value);
+            Transform.rotation = Quaternion.LerpUnclamped(_start, _target, Value);
         }
 
         public override void Finish()

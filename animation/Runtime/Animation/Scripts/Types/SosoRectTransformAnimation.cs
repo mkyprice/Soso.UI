@@ -17,5 +17,7 @@ namespace Soso.UI.Animation.Types
         
         public bool HasStartingValue = false;
         public Vector3 StartingValue;
+
+        public bool ReturnToStart;
     }
 }

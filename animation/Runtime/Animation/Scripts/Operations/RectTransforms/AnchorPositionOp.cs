@@ -1,5 +1,4 @@
-﻿using Soso.UI.Core.Operations;
-using Soso.UI.Core.Types;
+﻿using Soso.UI.Core.Types;
 using UnityEngine;
 
 namespace Soso.UI.Animation.Operations.RectTransforms
@@ -23,7 +22,7 @@ namespace Soso.UI.Animation.Operations.RectTransforms
         {
             base.Update();
             
-            Transform.anchoredPosition = Vector2.Lerp(_start, _target, Value);
+            Transform.anchoredPosition = Vector2.LerpUnclamped(_start, _target, Value);
             
         }
 

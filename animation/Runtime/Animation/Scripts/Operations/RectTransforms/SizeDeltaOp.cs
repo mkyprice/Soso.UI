@@ -1,4 +1,3 @@
-using Soso.UI.Core.Operations;
 using Soso.UI.Core.Types;
 using UnityEngine;
 
@@ -23,7 +22,7 @@ namespace Soso.UI.Animation.Operations.RectTransforms
 		{
 			base.Update();
 			
-			Transform.sizeDelta = Vector2.Lerp(_start, _target, Value);
+			Transform.sizeDelta = Vector2.LerpUnclamped(_start, _target, Value);
 		}
 
 		public override void Finish()

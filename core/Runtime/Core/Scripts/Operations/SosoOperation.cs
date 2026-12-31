@@ -21,7 +21,7 @@ namespace Soso.UI.Core.Operations
 		public SosoOperation Then(SosoOperation operation)
 		{
 			Operation.Then(operation.Operation);
-			return this;
+			return operation;
 		}
 		public SosoOperation OnFinished(Action onFinished)
 		{

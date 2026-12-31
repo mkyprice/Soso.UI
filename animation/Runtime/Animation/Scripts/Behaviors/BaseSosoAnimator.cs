@@ -1,4 +1,5 @@
 using Soso.UI.Animation.Types;
+using Soso.UI.Core.Operations;
 using System;
 using System.Threading;
 using UnityEngine;
@@ -8,30 +9,54 @@ namespace Soso.UI.Animation.Behaviors
 {
 	public abstract class BaseSosoAnimator : UIBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
 	{
-		private CancellationTokenSource _cancellationTokenSource;
-        
-		protected override void Awake()
+		/// <summary>
+		/// Tracks the animation playing on a single property, so a new one replaces it
+		/// </summary>
+		protected class Track<T>
 		{
-			base.Awake();
-            
-			_cancellationTokenSource = new CancellationTokenSource();
+			public T FinalValue { get; private set; }
+
+			private CancellationTokenSource _tokenSource;
+			private SosoOperation _finalOp;
+
+			public bool IsRunning() => _finalOp != null && _finalOp.Operation.IsFinished() == false;
+
+			/// <summary>
+			/// Cancel the current animation and track a new one
+			/// </summary>
+			/// <param name="finalOp"></param>
+			/// <param name="finalValue"></param>
+			/// <param name="token"></param>
+			public Awaitable Replace(SosoOperation finalOp, T finalValue, CancellationToken token)
+			{
+				_tokenSource?.Cancel();
+				_tokenSource?.Dispose();
+				_tokenSource = CancellationTokenSource.CreateLinkedTokenSource(token);
+
+				_finalOp = finalOp;
+				FinalValue = finalValue;
+				return finalOp.GetAwaiter(_tokenSource.Token);
+			}
 		}
 
-		protected override void OnDestroy()
-		{
-			base.OnDestroy();
-            
-			_cancellationTokenSource.Cancel();
-		}
+		private CancellationTokenSource _cancellationTokenSource;
 		
 		
 		protected abstract Awaitable RunAnimationsAsync(OPERATION_EVENT e, CancellationToken token);
-
+		
 		protected override void OnEnable()
 		{
 			base.OnEnable();
-            
+			_cancellationTokenSource = new CancellationTokenSource();
 			RunAnimations(OPERATION_EVENT.OnEnable);
+		}
+
+		protected override void OnDisable()
+		{
+			base.OnDisable();
+			_cancellationTokenSource?.Cancel();
+			_cancellationTokenSource?.Dispose();
+			_cancellationTokenSource = null;
 		}
 
 		public void OnPointerEnter(PointerEventData eventData)

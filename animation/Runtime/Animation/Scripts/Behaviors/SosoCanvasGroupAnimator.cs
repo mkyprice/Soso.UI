@@ -10,6 +10,7 @@ namespace Soso.UI.Animation.Behaviors
 	{
 		public List<SosoCanvasGroupAnimation> Animations;
 		
+		private readonly Track<float> _fade = new Track<float>();
 		private CanvasGroup _canvasGroup;
         
 		protected override void Awake()
@@ -18,22 +19,24 @@ namespace Soso.UI.Animation.Behaviors
             
 			_canvasGroup = GetComponent<CanvasGroup>();
 		}
+
+		protected override void OnDisable()
+		{
+			if (_fade.IsRunning())
+			{
+				_canvasGroup.alpha = _fade.FinalValue;
+			}
+			base.OnDisable();
+		}
 		
 		protected override async Awaitable RunAnimationsAsync(OPERATION_EVENT e, CancellationToken token)
 		{
-			List<Awaitable> awaitables = new List<Awaitable>();
+			var awaitables = new List<Awaitable>();
 			foreach (var anim in Animations)
 			{
-				Awaitable awaitable = null;
 				if (anim.Event == e)
 				{
-					if (anim.HasStartingValue) _canvasGroup.alpha = anim.StartingValue;
-					awaitable = _canvasGroup.AnimateFade(anim.Value, anim.Duration, anim.Anim).GetAwaiter(token);
-				}
-
-				if (awaitable != null)
-				{
-					awaitables.Add(awaitable);
+					awaitables.Add(Play(anim, token));
 				}
 			}
 
@@ -41,6 +44,17 @@ namespace Soso.UI.Animation.Behaviors
 			{
 				await awaitable;
 			}
+		}
+
+		private Awaitable Play(SosoCanvasGroupAnimation anim, CancellationToken token)
+		{
+			if (anim.HasStartingValue)
+			{
+				_canvasGroup.alpha = anim.StartingValue;
+			}
+
+			var op = _canvasGroup.AnimateFade(anim.Value, anim.Duration, anim.Anim);
+			return _fade.Replace(op, anim.Value, token);
 		}
 	}
 }

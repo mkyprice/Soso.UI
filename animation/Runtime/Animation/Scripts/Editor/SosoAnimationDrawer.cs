@@ -31,6 +31,7 @@ namespace Soso.UI.Animation.Editor
             var durationProp = property.FindPropertyRelative(nameof(SosoRectTransformAnimation.Duration));
             var hasStartingValueProp = property.FindPropertyRelative(nameof(SosoRectTransformAnimation.HasStartingValue));
             var startingValueProp = property.FindPropertyRelative(nameof(SosoRectTransformAnimation.StartingValue));
+            var returnToStartProp = property.FindPropertyRelative(nameof(SosoRectTransformAnimation.ReturnToStart));
 
             // Create the UI fields
             var eventField = new PropertyField(eventProp);
@@ -40,6 +41,7 @@ namespace Soso.UI.Animation.Editor
             var durationField = new PropertyField(durationProp);
             var hasStartingValueField = new PropertyField(hasStartingValueProp);
             var startingValueField = new PropertyField(startingValueProp);
+            var returnToStartField = new PropertyField(returnToStartProp);
 
             // Callbacks
             opTypeField.RegisterValueChangeCallback(_ => 
@@ -61,6 +63,7 @@ namespace Soso.UI.Animation.Editor
             container.Add(durationField);
             container.Add(hasStartingValueField);
             container.Add(startingValueField);
+            container.Add(returnToStartField);
 
             ApplyIndexBackgroundColor(container, property);
             container.TrackPropertyValue(property, prop =>
@@ -130,6 +133,10 @@ namespace Soso.UI.Animation.Editor
                 case RECT_OPERATION_TYPE.Rotate:
                     vectorValueField.style.display = DisplayStyle.Flex;
                     vectorValueField.label = "Euler Angles";
+                    break;
+                case RECT_OPERATION_TYPE.SizeDelta:
+                    vectorValueField.style.display = DisplayStyle.Flex;
+                    vectorValueField.label = "Target Size Delta";
                     break;
             }
         }
