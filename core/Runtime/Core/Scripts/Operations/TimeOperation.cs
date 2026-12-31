@@ -1,5 +1,4 @@
-﻿using NUnit.Framework;
-using Soso.UI.Core.Helpers;
+﻿using Soso.UI.Core.Helpers;
 using Soso.UI.Core.Types;
 using UnityEngine;
 
