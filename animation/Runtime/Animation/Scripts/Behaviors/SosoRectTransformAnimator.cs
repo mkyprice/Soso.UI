@@ -124,7 +124,7 @@ namespace Soso.UI.Animation.Behaviors
                 case RECT_OPERATION_TYPE.Scale:
                     return _transform.AnimateLocalScale(target, anim.Duration, anim.Anim);
                 case RECT_OPERATION_TYPE.Rotate:
-                    return _transform.AnimateRotation(target, anim.Duration, anim.Anim);
+                    return _transform.AnimateLocalRotation(target, anim.Duration, anim.Anim);
                 case RECT_OPERATION_TYPE.SizeDelta:
                     return _transform.AnimateSizeDelta(target, anim.Duration, anim.Anim);
                 default: throw new ArgumentOutOfRangeException(nameof(anim), anim.OpType, null);
