@@ -64,8 +64,15 @@ namespace Soso.UI.Core.Engine
             SosoUIEngine.Deregister(this);
 
             _awaiter?.TrySetResult();
-            
-            OnFinished?.Invoke();
+
+            try
+            {
+                OnFinished?.Invoke();
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
         }
 
         public void SetException(Exception exception)
