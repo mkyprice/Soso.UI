@@ -35,6 +35,11 @@ namespace Soso.UI.Core.Operations
 		{
 		}
 
+		public void Cancel()
+		{
+			SetCanceled();
+		}
+
 		protected void SetCanceled()
 		{
 			_op.SetCanceled();

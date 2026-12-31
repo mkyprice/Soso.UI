@@ -86,12 +86,14 @@ namespace Soso.UI.Core.Engine
 
         public void SetCanceled()
         {
-            if (IsFinished()) return;
-            
-            _isFinished = true;
-            _isCanceled = true;
-            ReleaseTokens();
+            if (IsFinished() == false)
+            {
+                _isFinished = true;
+                _isCanceled = true;
+                ReleaseTokens();
+            }
 
+            // Always try to cancel children
             foreach (var child in _children)
             {
                 child.SetCanceled();
