@@ -13,15 +13,9 @@ namespace Soso.UI.Animation.Operations.LayoutElements
 			Layout = layout;
 		}
 
-		public override void Update()
+		protected override bool IsTargetAlive()
 		{
-			if (Layout == false)
-			{
-				SetCanceled();
-				return;
-			}
-            
-			base.Update();
+			return Layout;
 		}
 	}
 }

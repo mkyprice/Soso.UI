@@ -99,6 +99,7 @@ namespace Soso.UI.Animation.Editor
                     menuProp.FindPropertyRelative(nameof(SosoRectTransformAnimation.Duration)).floatValue = _copiedData.Duration;
                     menuProp.FindPropertyRelative(nameof(SosoRectTransformAnimation.HasStartingValue)).boolValue = _copiedData.HasStartingValue;
                     menuProp.FindPropertyRelative(nameof(SosoRectTransformAnimation.StartingValue)).vector3Value = _copiedData.StartingValue;
+                    menuProp.FindPropertyRelative(nameof(SosoRectTransformAnimation.ReturnToStart)).boolValue = _copiedData.ReturnToStart;
                     
                     menuProp.serializedObject.ApplyModifiedProperties();
                     menuProp.serializedObject.Update();

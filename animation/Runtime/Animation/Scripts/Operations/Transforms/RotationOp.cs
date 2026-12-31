@@ -15,14 +15,15 @@ namespace Soso.UI.Animation.Operations.Transforms
 
         public override void Start()
         {
-            _start = Transform.rotation;
+            if (IsTargetAlive())
+            {
+                _start = Transform.rotation;
+            }
         }
         
-        public override void Update()
+        protected override void Apply(float value)
         {
-            base.Update();
-            
-            Transform.rotation = Quaternion.LerpUnclamped(_start, _target, Value);
+            Transform.rotation = Quaternion.LerpUnclamped(_start, _target, value);
         }
 
         public override void Finish()

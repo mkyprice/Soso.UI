@@ -15,14 +15,15 @@ namespace Soso.UI.Animation.Operations.RectTransforms
 
 		public override void Start()
 		{
-			_start = Transform.sizeDelta;
+			if (IsTargetAlive())
+			{
+				_start = Transform.sizeDelta;
+			}
 		}
 		
-		public override void Update()
+		protected override void Apply(float value)
 		{
-			base.Update();
-			
-			Transform.sizeDelta = Vector2.LerpUnclamped(_start, _target, Value);
+			Transform.sizeDelta = Vector2.LerpUnclamped(_start, _target, value);
 		}
 
 		public override void Finish()

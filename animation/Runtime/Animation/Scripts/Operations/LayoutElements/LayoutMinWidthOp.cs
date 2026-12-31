@@ -16,14 +16,15 @@ namespace Soso.UI.Animation.Operations.LayoutElements
 
 		public override void Start()
 		{
-			_start = Layout.minWidth;
+			if (IsTargetAlive())
+			{
+				_start = Layout.minWidth;
+			}
 		}
 		
-		public override void Update()
+		protected override void Apply(float value)
 		{
-			base.Update();
-
-			Layout.minWidth = Mathf.Lerp(_start, _target, Value);
+			Layout.minWidth = Mathf.Lerp(_start, _target, value);
 		}
 	}
 }

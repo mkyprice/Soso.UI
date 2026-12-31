@@ -16,13 +16,15 @@ namespace Soso.UI.Animation.Operations.LayoutElements
 
 		public override void Start()
 		{
-			_start = Layout.minHeight;
+			if (IsTargetAlive())
+			{
+				_start = Layout.minHeight;
+			}
 		}
-		public override void Update()
+		
+		protected override void Apply(float value)
 		{
-			base.Update();
-
-			Layout.minHeight = Mathf.Lerp(_start, _target, Value);
+			Layout.minHeight = Mathf.Lerp(_start, _target, value);
 		}
 	}
 }

@@ -6,7 +6,7 @@ namespace Soso.UI.Core.Operations
 {
     public abstract class TimeOperation : SosoOperation
     {
-        protected float Value => GetValue();
+        protected float EasedValue => GetValue();
         
         private float _dt = 0f;
         private readonly float _durationSec;
@@ -36,6 +36,12 @@ namespace Soso.UI.Core.Operations
 
         public override void Update()
         {
+            if (IsTargetAlive() == false)
+            {
+                SetCanceled();
+                return;
+            }
+            
             float delta;
             if (_unscaled) delta = Mathf.Min(Time.unscaledDeltaTime, Time.maximumDeltaTime);
             else delta = Time.deltaTime;
@@ -49,11 +55,16 @@ namespace Soso.UI.Core.Operations
                 _dt = 1;
             }
 
+            Apply(EasedValue);
+
             if (_dt >= 1f)
             {
                 SetFinished();
             }
         }
+
+        protected abstract bool IsTargetAlive();
+        protected abstract void Apply(float value);
 
         private float GetValue()
         {

@@ -16,21 +16,25 @@ namespace Soso.UI.Animation.Operations.RectTransforms
 
         public override void Start()
         {
-            _start = Transform.anchoredPosition;
+            if (IsTargetAlive())
+            {
+                _start = Transform.anchoredPosition;
+            }
         }
-        public override void Update()
+        
+        protected override void Apply(float value)
         {
-            base.Update();
-            
-            Transform.anchoredPosition = Vector2.LerpUnclamped(_start, _target, Value);
-            
+            Transform.anchoredPosition = Vector2.LerpUnclamped(_start, _target, value);
         }
 
         public override void Finish()
         {
             base.Finish();
 
-            Transform.anchoredPosition = _target;
+            if (IsTargetAlive())
+            {
+                Transform.anchoredPosition = _target;
+            }
         }
     }
 }

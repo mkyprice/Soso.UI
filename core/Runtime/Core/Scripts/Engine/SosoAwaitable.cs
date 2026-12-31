@@ -59,11 +59,11 @@ namespace Soso.UI.Core.Engine
             _isFinished = true;
             ReleaseTokens();
             
-            _awaiter?.TrySetResult();
-            
             _operation.Finish();
-
+            
             SosoUIEngine.Deregister(this);
+
+            _awaiter?.TrySetResult();
             
             OnFinished?.Invoke();
         }

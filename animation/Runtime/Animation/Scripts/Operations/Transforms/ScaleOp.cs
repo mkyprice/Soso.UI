@@ -16,15 +16,15 @@ namespace Soso.UI.Animation.Operations.Transforms
 
         public override void Start()
         {
-            _start = Transform.localScale;
+            if (IsTargetAlive())
+            {
+                _start = Transform.localScale;
+            }
         }
         
-        public override void Update()
+        protected override void Apply(float value)
         {
-            base.Update();
-            
-            Transform.localScale = Vector3.LerpUnclamped(_start, _target, Value);
-            
+            Transform.localScale = Vector3.LerpUnclamped(_start, _target, value);
         }
 
         public override void Finish()

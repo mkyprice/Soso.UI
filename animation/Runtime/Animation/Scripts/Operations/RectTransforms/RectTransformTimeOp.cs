@@ -13,14 +13,9 @@ namespace Soso.UI.Animation.Operations.RectTransforms
 			Transform = transform;
 		}
 
-		public override void Update()
+		protected override bool IsTargetAlive()
 		{
-			if (Transform == false)
-			{
-				SetCanceled();
-				return;
-			}
-			base.Update();
+			return Transform;
 		}
 	}
 }

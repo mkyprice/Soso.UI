@@ -18,19 +18,10 @@ namespace Soso.UI.Animation.Operations.CanvasGroups
 
 		public override void Start()
 		{
-			_start = _canvasGroup.alpha;
-		}
-		
-		public override void Update()
-		{
-			if (_canvasGroup == false)
+			if (IsTargetAlive())
 			{
-				SetCanceled();
-				return;
+				_start = _canvasGroup.alpha;
 			}
-			base.Update();
-			
-			_canvasGroup.alpha = Mathf.Lerp(_start, _end, Value);
 		}
 
 		public override void Finish()
@@ -38,6 +29,15 @@ namespace Soso.UI.Animation.Operations.CanvasGroups
 			base.Finish();
 			
 			_canvasGroup.alpha = _end;
+		}
+		
+		protected override bool IsTargetAlive()
+		{
+			return _canvasGroup;
+		}
+		protected override void Apply(float value)
+		{
+			_canvasGroup.alpha = Mathf.Lerp(_start, _end, value);
 		}
 	}
 }
