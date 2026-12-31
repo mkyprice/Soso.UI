@@ -28,6 +28,8 @@ namespace Soso.UI.Core.Engine
 				_ = RunAsync(operation);
 			}
 			await tcs.Awaitable;
+			
+			token.ThrowIfCancellationRequested();
 
 			if (exceptions != null)
 			{
