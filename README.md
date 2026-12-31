@@ -8,15 +8,15 @@ of utilities in the future.
 ### Soso.UI.Animation
 Use it as an extension for your transforms:
 ```
-transform.AnimateLocalScale(Vector3.one, 0.25f, EASEING.EaseOutBounce);
+transform.AnimateLocalScale(Vector3.one, 0.25f, EASING.EaseOutBounce);
 ```
 They can also be awaited in an async method:
 ```
-await transform.AnimateLocalScale(Vector3.one, 0.25f, EASEING.Cubic).GetAwaiter();
+await transform.AnimateLocalScale(Vector3.one, 0.25f, EASING.Cubic).GetAwaiter();
 ```
 Or chained together:
 ```
-transform.AnimateLocalScale(Vector3.one, 0.25f, EASEING.EaseOutBounce)
+transform.AnimateLocalScale(Vector3.one, 0.25f, EASING.EaseOutBounce)
     .Then(transform.AnimateLocalScale(Vector3.zero, 0.25f, EASEING.Lerp));
 ```
 
