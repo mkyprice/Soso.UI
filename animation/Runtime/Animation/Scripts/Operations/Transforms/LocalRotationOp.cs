@@ -1,36 +1,26 @@
-﻿using Soso.UI.Core.Operations;
-using Soso.UI.Core.Types;
+﻿using Soso.UI.Core.Types;
 using UnityEngine;
 
 namespace Soso.UI.Animation.Operations.Transforms
 {
-    public class LocalRotationOp : TransformTimeOp
+    public class LocalRotationOp : TweenOp<Transform, Quaternion>
     {
-        private readonly Quaternion _target;
-        private Quaternion _start;
-
-        public LocalRotationOp(Transform transform, Vector3 target, float durationSec, EASING easing) : base(transform, durationSec, easing)
+        public LocalRotationOp(Transform transform, Vector3 target, float durationSec, EASING easing) 
+            : base(transform, Quaternion.Euler(target.x, target.y, target.z), durationSec, easing)
         {
-            _target = Quaternion.Euler(target.x, target.y, target.z);
         }
 
-        public override void Start()
+        protected override Quaternion Read()
         {
-            _start = Transform.localRotation;
+            return Target.localRotation;
         }
-        
-        public override void Update()
+        protected override void Write(Quaternion value)
         {
-            base.Update();
-            
-            Transform.localRotation = Quaternion.Lerp(_start, _target, Value);
+            Target.localRotation = value;
         }
-
-        public override void Finish()
+        protected override Quaternion Lerp(Quaternion from, Quaternion to, float t)
         {
-            base.Finish();
-            
-            Transform.localRotation = _target;
+            return Quaternion.LerpUnclamped(from, to, t);
         }
     }
 }

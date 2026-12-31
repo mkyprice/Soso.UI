@@ -4,26 +4,24 @@ using UnityEngine.UI;
 
 namespace Soso.UI.Animation.Operations.LayoutElements
 {
-	public class LayoutMinWidthOp : LayoutElementOp
+	public class LayoutMinWidthOp : TweenOp<LayoutElement, float>
 	{
-		private readonly float _target;
-		private float _start;
-		
-		public LayoutMinWidthOp(float durationSec, EASING easing, LayoutElement layout, float target) : base(durationSec, easing, layout)
+		public LayoutMinWidthOp(LayoutElement layout, float target, float durationSec, EASING easing) 
+			: base(layout, target, durationSec, easing)
 		{
-			_target = target;
 		}
 
-		public override void Start()
+		protected override float Read()
 		{
-			_start = Layout.minWidth;
+			return Target.minWidth;
 		}
-		
-		public override void Update()
+		protected override void Write(float value)
 		{
-			base.Update();
-
-			Layout.minWidth = Mathf.Lerp(_start, _target, Value);
+			Target.minWidth = value;
+		}
+		protected override float Lerp(float from, float to, float t)
+		{
+			return Mathf.Lerp(from, to, t);
 		}
 	}
 }

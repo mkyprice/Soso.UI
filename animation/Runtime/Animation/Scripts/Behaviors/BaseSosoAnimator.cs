@@ -1,4 +1,5 @@
 using Soso.UI.Animation.Types;
+using Soso.UI.Core.Operations;
 using System;
 using System.Threading;
 using UnityEngine;
@@ -9,29 +10,23 @@ namespace Soso.UI.Animation.Behaviors
 	public abstract class BaseSosoAnimator : UIBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
 	{
 		private CancellationTokenSource _cancellationTokenSource;
-        
-		protected override void Awake()
-		{
-			base.Awake();
-            
-			_cancellationTokenSource = new CancellationTokenSource();
-		}
-
-		protected override void OnDestroy()
-		{
-			base.OnDestroy();
-            
-			_cancellationTokenSource.Cancel();
-		}
 		
 		
 		protected abstract Awaitable RunAnimationsAsync(OPERATION_EVENT e, CancellationToken token);
-
+		
 		protected override void OnEnable()
 		{
 			base.OnEnable();
-            
+			_cancellationTokenSource = new CancellationTokenSource();
 			RunAnimations(OPERATION_EVENT.OnEnable);
+		}
+
+		protected override void OnDisable()
+		{
+			base.OnDisable();
+			_cancellationTokenSource?.Cancel();
+			_cancellationTokenSource?.Dispose();
+			_cancellationTokenSource = null;
 		}
 
 		public void OnPointerEnter(PointerEventData eventData)

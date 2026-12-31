@@ -1,36 +1,26 @@
-using Soso.UI.Core.Operations;
 using Soso.UI.Core.Types;
 using UnityEngine;
 
 namespace Soso.UI.Animation.Operations.RectTransforms
 {
-	public class SizeDeltaOp : RectTransformTimeOp
+	public class SizeDeltaOp : TweenOp<RectTransform, Vector2>
 	{
-		private readonly Vector2 _target;
-		private Vector2 _start;
-		
-		public SizeDeltaOp(float durationSec, EASING easing, RectTransform transform, Vector2 target) : base(transform, durationSec, easing)
+		public SizeDeltaOp(RectTransform transform, Vector2 target, float durationSec, EASING easing) 
+			: base(transform, target, durationSec, easing)
 		{
-			_target = target;
 		}
 
-		public override void Start()
+		protected override Vector2 Read()
 		{
-			_start = Transform.sizeDelta;
+			return Target.sizeDelta;
 		}
-		
-		public override void Update()
+		protected override void Write(Vector2 value)
 		{
-			base.Update();
-			
-			Transform.sizeDelta = Vector2.Lerp(_start, _target, Value);
+			Target.sizeDelta = value;
 		}
-
-		public override void Finish()
+		protected override Vector2 Lerp(Vector2 from, Vector2 to, float t)
 		{
-			base.Finish();
-
-			Transform.sizeDelta = _target;
+			return Vector2.LerpUnclamped(from, to, t);
 		}
 	}
 }

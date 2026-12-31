@@ -21,7 +21,7 @@ namespace Soso.UI.Core.Operations
 		public SosoOperation Then(SosoOperation operation)
 		{
 			Operation.Then(operation.Operation);
-			return this;
+			return operation;
 		}
 		public SosoOperation OnFinished(Action onFinished)
 		{
@@ -33,6 +33,11 @@ namespace Soso.UI.Core.Operations
 		public abstract void Update();
 		public virtual void Finish()
 		{
+		}
+
+		public void Cancel()
+		{
+			SetCanceled();
 		}
 
 		protected void SetCanceled()

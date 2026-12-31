@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Soso.UI.Animation.Types
+﻿namespace Soso.UI.Animation.Types
 {
     public enum OPERATION_EVENT
     {

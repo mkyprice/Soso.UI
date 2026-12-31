@@ -1,37 +1,26 @@
-﻿using Soso.UI.Core.Operations;
-using Soso.UI.Core.Types;
+﻿using Soso.UI.Core.Types;
 using UnityEngine;
 
 namespace Soso.UI.Animation.Operations.RectTransforms
 {
-    public class AnchorPositionOp : RectTransformTimeOp
+    public class AnchorPositionOp : TweenOp<RectTransform, Vector2>
     {
-        private readonly Vector2 _target;
-        private Vector2 _start;
-
-        public AnchorPositionOp(RectTransform transform, Vector2 target, float durationSec, EASING easing) : base(transform, durationSec, easing)
+        public AnchorPositionOp(RectTransform transform, Vector2 target, float durationSec, EASING easing) 
+            : base(transform, target, durationSec, easing)
         {
-            _target = target;
-            _start = transform.anchoredPosition;
         }
 
-        public override void Start()
+        protected override Vector2 Read()
         {
-            _start = Transform.anchoredPosition;
+            return Target.anchoredPosition;
         }
-        public override void Update()
+        protected override void Write(Vector2 value)
         {
-            base.Update();
-            
-            Transform.anchoredPosition = Vector2.Lerp(_start, _target, Value);
-            
+            Target.anchoredPosition = value;
         }
-
-        public override void Finish()
+        protected override Vector2 Lerp(Vector2 from, Vector2 to, float t)
         {
-            base.Finish();
-
-            Transform.anchoredPosition = _target;
+            return Vector2.LerpUnclamped(from, to, t);
         }
     }
 }

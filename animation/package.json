@@ -1,6 +1,6 @@
 {
   "name": "com.chronicvagrant.soso-ui.animation",
-  "version": "1.6.0",
+  "version": "2.0.0",
   "displayName": "Soso.UI.Animation",
   "description": "UI library for animations and utilities",
   "unity": "6000.3",
@@ -10,7 +10,8 @@
     "url": "https://chronicvagrant.com"
   },
   "dependencies": {
-    "com.chronicvagrant.soso-ui.core": "1.6.0"
+    "com.chronicvagrant.soso-ui.core": "2.0.0",
+    "com.unity.ugui": "2.0.0"
   },
   "unityRelease": "23f1"
 }

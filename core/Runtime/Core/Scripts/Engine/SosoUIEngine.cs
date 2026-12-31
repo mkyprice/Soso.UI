@@ -1,8 +1,6 @@
 using Soso.UI.Core.Helpers;
-using Soso.UI.Core.Operations;
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.LowLevel;
 using UnityEngine.PlayerLoop;
@@ -31,6 +29,18 @@ namespace Soso.UI.Core.Engine
 			{
 				Debug.LogError($"[{nameof(SosoUIEngine)}] - Failed to insert update loop");
 			}
+			
+			Application.quitting -= Shutdown;
+			Application.quitting += Shutdown;
+		}
+
+		private static void Shutdown()
+		{
+			Application.quitting -= Shutdown;
+
+			PlayerLoopSystem playerLoop = PlayerLoop.GetCurrentPlayerLoop();
+			UnityEngineHelpers.RemoveLoopSystems(ref playerLoop, typeof(SosoUIEngine));
+			PlayerLoop.SetPlayerLoop(playerLoop);
 		}
 
 		private static readonly HashSet<SosoAwaitable> _operations = new HashSet<SosoAwaitable>();
@@ -48,6 +58,12 @@ namespace Soso.UI.Core.Engine
 
 		private static void UpdateTick()
 		{
+#if UNITY_EDITOR
+			if (Application.isPlaying == false)
+			{
+				return;
+			}
+#endif
 			_operationIterCache.Clear();
 			_operationIterCache.AddRange(_operations);
 			foreach (var op in _operationIterCache)
@@ -61,7 +77,7 @@ namespace Soso.UI.Core.Engine
 				catch (OperationCanceledException)
 				{
 					_operations.Remove(op);
-					Debug.Log($"[{nameof(SosoUIEngine)}] - Operation {op} cancelled");
+					op.SetCanceled();
 					continue;
 				}
 				catch (Exception e)

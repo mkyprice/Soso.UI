@@ -1,38 +1,26 @@
-﻿using Soso.UI.Core.Operations;
-using Soso.UI.Core.Types;
+﻿using Soso.UI.Core.Types;
 using UnityEngine;
 
 namespace Soso.UI.Animation.Operations.Transforms
 {
-    public class ScaleOp : TransformTimeOp
+    public class ScaleOp : TweenOp<Transform, Vector3>
     {
-        private readonly Vector3 _target;
-        private Vector3 _start;
-
-        public ScaleOp(Transform transform, Vector2 target, float durationSec, EASING easing) : base(transform, durationSec, easing)
-        {   
-            _target = target;
-            _target.z = transform.localScale.z;
+        public ScaleOp(Transform transform, Vector2 target, float durationSec, EASING easing) 
+            : base(transform, new Vector3(target.x, target.y, transform.localScale.z), durationSec, easing)
+        {
         }
 
-        public override void Start()
+        protected override Vector3 Read()
         {
-            _start = Transform.localScale;
+            return Target.localScale;
         }
-        
-        public override void Update()
+        protected override void Write(Vector3 value)
         {
-            base.Update();
-            
-            Transform.localScale = Vector3.Lerp(_start, _target, Value);
-            
+            Target.localScale = value;
         }
-
-        public override void Finish()
+        protected override Vector3 Lerp(Vector3 from, Vector3 to, float t)
         {
-            base.Finish();
-            
-            Transform.localScale = _target;
+            return Vector3.LerpUnclamped(from, to, t);
         }
     }
 }
