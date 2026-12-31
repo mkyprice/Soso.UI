@@ -3,37 +3,24 @@ using UnityEngine;
 
 namespace Soso.UI.Animation.Operations.RectTransforms
 {
-    public class AnchorPositionOp : RectTransformTimeOp
+    public class AnchorPositionOp : TweenOp<RectTransform, Vector2>
     {
-        private readonly Vector2 _target;
-        private Vector2 _start;
-
-        public AnchorPositionOp(RectTransform transform, Vector2 target, float durationSec, EASING easing) : base(transform, durationSec, easing)
+        public AnchorPositionOp(RectTransform transform, Vector2 target, float durationSec, EASING easing) 
+            : base(transform, target, durationSec, easing)
         {
-            _target = target;
         }
 
-        public override void Start()
+        protected override Vector2 Read()
         {
-            if (IsTargetAlive())
-            {
-                _start = Transform.anchoredPosition;
-            }
+            return Target.anchoredPosition;
         }
-        
-        protected override void Apply(float value)
+        protected override void Write(Vector2 value)
         {
-            Transform.anchoredPosition = Vector2.LerpUnclamped(_start, _target, value);
+            Target.anchoredPosition = value;
         }
-
-        public override void Finish()
+        protected override Vector2 Lerp(Vector2 from, Vector2 to, float t)
         {
-            base.Finish();
-
-            if (IsTargetAlive())
-            {
-                Transform.anchoredPosition = _target;
-            }
+            return Vector2.LerpUnclamped(from, to, t);
         }
     }
 }

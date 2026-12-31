@@ -1,43 +1,26 @@
-using Soso.UI.Core.Operations;
 using Soso.UI.Core.Types;
 using UnityEngine;
 
 namespace Soso.UI.Animation.Operations.CanvasGroups
 {
-	public class CanvasFadeOp : TimeOperation
+	public class CanvasFadeOp : TweenOp<CanvasGroup, float>
 	{
-		private readonly CanvasGroup _canvasGroup;
-		private readonly float _end;
-		private float _start;
-		
-		public CanvasFadeOp(CanvasGroup group, float target, float durationSec, EASING easing) : base(durationSec, easing)
+		public CanvasFadeOp(CanvasGroup group, float target, float durationSec, EASING easing) 
+			: base(group, target, durationSec, easing)
 		{
-			_canvasGroup = group;
-			_end = target;
 		}
 
-		public override void Start()
+		protected override float Read()
 		{
-			if (IsTargetAlive())
-			{
-				_start = _canvasGroup.alpha;
-			}
+			return Target.alpha;
 		}
-
-		public override void Finish()
+		protected override void Write(float value)
 		{
-			base.Finish();
-			
-			_canvasGroup.alpha = _end;
+			Target.alpha = value;
 		}
-		
-		protected override bool IsTargetAlive()
+		protected override float Lerp(float from, float to, float t)
 		{
-			return _canvasGroup;
-		}
-		protected override void Apply(float value)
-		{
-			_canvasGroup.alpha = Mathf.Lerp(_start, _end, value);
+			return Mathf.Lerp(from, to, t);
 		}
 	}
 }

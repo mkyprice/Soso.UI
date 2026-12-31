@@ -4,27 +4,24 @@ using UnityEngine.UI;
 
 namespace Soso.UI.Animation.Operations.LayoutElements
 {
-	public class LayoutMinHeightOp : LayoutElementOp
+	public class LayoutMinHeightOp : TweenOp<LayoutElement, float>
 	{
-		private readonly float _target;
-		private float _start;
-		
-		public LayoutMinHeightOp(float durationSec, EASING easing, LayoutElement layout, float target) : base(durationSec, easing, layout)
+		public LayoutMinHeightOp(float durationSec, EASING easing, LayoutElement layout, float target) 
+			: base(layout, target, durationSec, easing)
 		{
-			_target = target;
 		}
 
-		public override void Start()
+		protected override float Read()
 		{
-			if (IsTargetAlive())
-			{
-				_start = Layout.minHeight;
-			}
+			return Target.minHeight;
 		}
-		
-		protected override void Apply(float value)
+		protected override void Write(float value)
 		{
-			Layout.minHeight = Mathf.Lerp(_start, _target, value);
+			Target.minHeight = value;
+		}
+		protected override float Lerp(float from, float to, float t)
+		{
+			return Mathf.Lerp(from, to, t);
 		}
 	}
 }

@@ -3,34 +3,24 @@ using UnityEngine;
 
 namespace Soso.UI.Animation.Operations.RectTransforms
 {
-	public class SizeDeltaOp : RectTransformTimeOp
+	public class SizeDeltaOp : TweenOp<RectTransform, Vector2>
 	{
-		private readonly Vector2 _target;
-		private Vector2 _start;
-		
-		public SizeDeltaOp(float durationSec, EASING easing, RectTransform transform, Vector2 target) : base(transform, durationSec, easing)
+		public SizeDeltaOp(float durationSec, EASING easing, RectTransform transform, Vector2 target) 
+			: base(transform, target, durationSec, easing)
 		{
-			_target = target;
 		}
 
-		public override void Start()
+		protected override Vector2 Read()
 		{
-			if (IsTargetAlive())
-			{
-				_start = Transform.sizeDelta;
-			}
+			return Target.sizeDelta;
 		}
-		
-		protected override void Apply(float value)
+		protected override void Write(Vector2 value)
 		{
-			Transform.sizeDelta = Vector2.LerpUnclamped(_start, _target, value);
+			Target.sizeDelta = value;
 		}
-
-		public override void Finish()
+		protected override Vector2 Lerp(Vector2 from, Vector2 to, float t)
 		{
-			base.Finish();
-
-			Transform.sizeDelta = _target;
+			return Vector2.LerpUnclamped(from, to, t);
 		}
 	}
 }
