@@ -10,7 +10,8 @@
     "url": "https://chronicvagrant.com"
   },
   "dependencies": {
-    "com.chronicvagrant.soso-ui.core": "1.6.0"
+    "com.chronicvagrant.soso-ui.core": "1.6.0",
+    "com.unity.ugui": "2.0.0"
   },
   "unityRelease": "23f1"
 }

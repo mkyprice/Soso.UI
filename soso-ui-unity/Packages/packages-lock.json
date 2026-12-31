@@ -5,14 +5,17 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.chronicvagrant.soso-ui.core": "1.6.0"
+        "com.chronicvagrant.soso-ui.core": "1.6.0",
+        "com.unity.ugui": "2.0.0"
       }
     },
     "com.chronicvagrant.soso-ui.core": {
       "version": "file:../../core",
       "depth": 0,
       "source": "local",
-      "dependencies": {}
+      "dependencies": {
+        "com.unity.ugui": "2.0.0"
+      }
     },
     "com.chronicvagrant.soso-ui.palette": {
       "version": "file:../../palette",

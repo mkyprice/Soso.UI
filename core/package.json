@@ -9,5 +9,8 @@
     "email": "chronicvagrant@gmail.com",
     "url": "https://chronicvagrant.com"
   },
+  "dependencies": {
+    "com.unity.ugui": "2.0.0"
+  },
   "unityRelease": "23f1"
 }
