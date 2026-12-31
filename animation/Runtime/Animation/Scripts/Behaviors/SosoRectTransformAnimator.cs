@@ -88,7 +88,7 @@ namespace Soso.UI.Animation.Behaviors
             {
                 case RECT_OPERATION_TYPE.AnchorPosition: return _transform.anchoredPosition;
                 case RECT_OPERATION_TYPE.Scale: return _transform.localScale;
-                case RECT_OPERATION_TYPE.Rotate: return _transform.eulerAngles;
+                case RECT_OPERATION_TYPE.Rotate: return _transform.localEulerAngles;
                 case RECT_OPERATION_TYPE.SizeDelta: return _transform.sizeDelta;
                 default: throw new ArgumentOutOfRangeException(nameof(type), type, null);
             }
