@@ -31,6 +31,18 @@ namespace Soso.UI.Core.Engine
 			{
 				Debug.LogError($"[{nameof(SosoUIEngine)}] - Failed to insert update loop");
 			}
+			
+			Application.quitting -= Shutdown;
+			Application.quitting += Shutdown;
+		}
+
+		private static void Shutdown()
+		{
+			Application.quitting -= Shutdown;
+
+			PlayerLoopSystem playerLoop = PlayerLoop.GetCurrentPlayerLoop();
+			UnityEngineHelpers.RemoveLoopSystems(ref playerLoop, typeof(SosoUIEngine));
+			PlayerLoop.SetPlayerLoop(playerLoop);
 		}
 
 		private static readonly HashSet<SosoAwaitable> _operations = new HashSet<SosoAwaitable>();
@@ -48,6 +60,12 @@ namespace Soso.UI.Core.Engine
 
 		private static void UpdateTick()
 		{
+#if UNITY_EDITOR
+			if (Application.isPlaying == false)
+			{
+				return;
+			}
+#endif
 			_operationIterCache.Clear();
 			_operationIterCache.AddRange(_operations);
 			foreach (var op in _operationIterCache)

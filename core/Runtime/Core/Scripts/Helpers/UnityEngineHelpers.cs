@@ -58,5 +58,19 @@ namespace Soso.UI.Core.Helpers
 
 			return false;
 		}
+		
+		/// <summary>
+		/// Remove every loop associated with given type
+		/// </summary>
+		public static void RemoveLoopSystems(ref PlayerLoopSystem root, Type systemType)
+		{
+			if (root.subSystemList == null) return;
+
+			root.subSystemList = Array.FindAll(root.subSystemList, system => system.type != systemType);
+			for (int i = 0; i < root.subSystemList.Length; i++)
+			{
+				RemoveLoopSystems(ref root.subSystemList[i], systemType);
+			}
+		}
 	}
 }
