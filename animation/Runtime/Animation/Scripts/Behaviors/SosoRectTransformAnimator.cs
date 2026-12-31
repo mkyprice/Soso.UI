@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Soso.UI.Animation.Behaviors.Helpers;
+using System.Collections.Generic;
 using System.Threading;
 using Soso.UI.Animation.Types;
 using Soso.UI.Core.Operations;
@@ -11,7 +12,7 @@ namespace Soso.UI.Animation.Behaviors
     {
         [SerializeField] public List<SosoRectTransformAnimation> Animations;
         
-        private readonly Dictionary<RECT_OPERATION_TYPE, Track<Vector3>> _tracks = new Dictionary<RECT_OPERATION_TYPE, Track<Vector3>>();
+        private readonly Dictionary<RECT_OPERATION_TYPE, AnimatorTrack<Vector3>> _tracks = new Dictionary<RECT_OPERATION_TYPE, AnimatorTrack<Vector3>>();
         private RectTransform _transform;
         
         protected override void Awake()
@@ -53,7 +54,7 @@ namespace Soso.UI.Animation.Behaviors
         {
             if (_tracks.TryGetValue(anim.OpType, out var track) == false)
             {
-                track = new Track<Vector3>();
+                track = new AnimatorTrack<Vector3>();
                 _tracks[anim.OpType] = track;
             }
 

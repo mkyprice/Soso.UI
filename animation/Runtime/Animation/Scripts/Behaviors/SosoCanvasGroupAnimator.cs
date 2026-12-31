@@ -1,3 +1,4 @@
+using Soso.UI.Animation.Behaviors.Helpers;
 using Soso.UI.Animation.Types;
 using System.Collections.Generic;
 using System.Threading;
@@ -10,7 +11,7 @@ namespace Soso.UI.Animation.Behaviors
 	{
 		public List<SosoCanvasGroupAnimation> Animations;
 		
-		private readonly Track<float> _fade = new Track<float>();
+		private readonly AnimatorTrack<float> _fade = new AnimatorTrack<float>();
 		private CanvasGroup _canvasGroup;
         
 		protected override void Awake()
