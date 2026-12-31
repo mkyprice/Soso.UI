@@ -17,7 +17,7 @@ await transform.AnimateLocalScale(Vector3.one, 0.25f, EASING.Cubic).GetAwaiter()
 Or chained together:
 ```
 transform.AnimateLocalScale(Vector3.one, 0.25f, EASING.EaseOutBounce)
-    .Then(transform.AnimateLocalScale(Vector3.zero, 0.25f, EASEING.Lerp));
+    .Then(transform.AnimateLocalScale(Vector3.zero, 0.25f, EASING.Lerp));
 ```
 
 It's easy to set up your own custom operations as well. 
