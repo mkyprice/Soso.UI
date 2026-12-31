@@ -6,7 +6,7 @@ namespace Soso.UI.Animation.Operations.LayoutElements
 {
 	public class LayoutMinHeightOp : TweenOp<LayoutElement, float>
 	{
-		public LayoutMinHeightOp(float durationSec, EASING easing, LayoutElement layout, float target) 
+		public LayoutMinHeightOp(LayoutElement layout, float target, float durationSec, EASING easing) 
 			: base(layout, target, durationSec, easing)
 		{
 		}

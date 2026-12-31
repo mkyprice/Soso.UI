@@ -13,7 +13,7 @@ namespace Soso.UI.Animation
         
         public static SizeDeltaOp AnimateSizeDelta(this RectTransform transform, Vector2 size, float duration, EASING anim = EASING.Lerp)
         {
-            return new SizeDeltaOp(duration, anim, transform, size);
+            return new SizeDeltaOp(transform, size, duration, anim);
         }
 
     }

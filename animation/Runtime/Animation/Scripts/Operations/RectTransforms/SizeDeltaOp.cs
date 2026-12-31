@@ -5,7 +5,7 @@ namespace Soso.UI.Animation.Operations.RectTransforms
 {
 	public class SizeDeltaOp : TweenOp<RectTransform, Vector2>
 	{
-		public SizeDeltaOp(float durationSec, EASING easing, RectTransform transform, Vector2 target) 
+		public SizeDeltaOp(RectTransform transform, Vector2 target, float durationSec, EASING easing) 
 			: base(transform, target, durationSec, easing)
 		{
 		}

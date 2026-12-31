@@ -8,11 +8,11 @@ namespace Soso.UI.Animation
 	{
 		public static LayoutMinHeightOp AnimateMinHeight(this LayoutElement layout, float target, float duration, EASING anim = EASING.Lerp)
 		{
-			return new LayoutMinHeightOp(duration, anim, layout, target);
+			return new LayoutMinHeightOp(layout, target, duration, anim);
 		}
 		public static LayoutMinWidthOp AnimateMinWidth(this LayoutElement layout, float target, float duration, EASING anim = EASING.Lerp)
 		{
-			return new LayoutMinWidthOp(duration, anim, layout, target);
+			return new LayoutMinWidthOp(layout, target, duration, anim);
 		}
 	}
 }
