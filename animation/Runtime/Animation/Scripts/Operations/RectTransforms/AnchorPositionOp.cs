@@ -11,7 +11,6 @@ namespace Soso.UI.Animation.Operations.RectTransforms
         public AnchorPositionOp(RectTransform transform, Vector2 target, float durationSec, EASING easing) : base(transform, durationSec, easing)
         {
             _target = target;
-            _start = transform.anchoredPosition;
         }
 
         public override void Start()
