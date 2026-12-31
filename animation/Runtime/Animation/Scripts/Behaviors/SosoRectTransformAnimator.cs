@@ -106,7 +106,7 @@ namespace Soso.UI.Animation.Behaviors
                     _transform.localScale = value;
                     break;
                 case RECT_OPERATION_TYPE.Rotate:
-                    _transform.rotation = Quaternion.Euler(value);
+                    _transform.localRotation = Quaternion.Euler(value);
                     break;
                 case RECT_OPERATION_TYPE.SizeDelta:
                     _transform.sizeDelta = value;
